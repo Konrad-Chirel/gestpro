@@ -70,7 +70,7 @@ export default function CguPage() {
           </section>
 
           <div className="pt-6 border-t border-border-base flex flex-wrap items-center justify-between gap-4 text-xs text-text-secondary">
-            <span>GestPro S.A.S · Édité par Konrad Chirel</span>
+            <span>GestPro S.A.S · Progiciel ERP &amp; Facturation</span>
             <Link href="/confidentialite" className="text-primary font-semibold hover:underline">
               Politique de confidentialité →
             </Link>

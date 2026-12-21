@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useStore, Facture } from '@/context/StoreContext';
+import { DetailPageSkeleton } from '@/components/PageSkeletons';
 
 export default function FactureDetailPage() {
   const params = useParams();
@@ -79,11 +80,7 @@ export default function FactureDetailPage() {
   const facture = foundFacture || defaultFacture;
 
   if (!isHydrated) {
-    return (
-      <div className="w-full min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <DetailPageSkeleton />;
   }
 
   if (!foundFacture && factureId && factureId !== 'fac-2026-0038' && factureId !== 'default') {

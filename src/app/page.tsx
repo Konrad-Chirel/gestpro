@@ -649,7 +649,7 @@ export default function LandingPage() {
               GP
             </div>
             <span className="font-bold text-sm text-text-primary">GestPro S.A.S</span>
-            <span className="text-xs text-text-secondary">· Conçu par Konrad Chirel</span>
+            <span className="text-xs text-text-secondary">· Progiciel ERP &amp; Facturation</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-text-secondary">

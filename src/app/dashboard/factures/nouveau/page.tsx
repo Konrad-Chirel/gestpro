@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
+import { DetailPageSkeleton } from '@/components/PageSkeletons';
 
 interface InvoiceRow {
   id: string;
@@ -210,11 +211,7 @@ export default function NouvelleFacturePage() {
   };
 
   if (!isHydrated) {
-    return (
-      <div className="w-full min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <DetailPageSkeleton />;
   }
 
   return (

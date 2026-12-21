@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import TopHeader from '@/components/TopHeader';
 import { useStore } from '@/context/StoreContext';
+import { DashboardShellSkeleton } from '@/components/PageSkeletons';
 
 export default function DashboardLayout({
   children,
@@ -21,14 +22,9 @@ export default function DashboardLayout({
     }
   }, [isHydrated, user, router]);
 
-  // If hydrated and no user, show a smooth loading indicator while redirecting
-  if (isHydrated && !user) {
-    return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs text-text-secondary font-medium">Redirection vers la connexion...</span>
-      </div>
-    );
+  // Show content-shaped shell skeleton while hydrating or redirecting to login
+  if (!isHydrated || !user) {
+    return <DashboardShellSkeleton />;
   }
 
   return (
