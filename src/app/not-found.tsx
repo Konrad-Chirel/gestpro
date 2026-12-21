@@ -21,8 +21,9 @@ export default function NotFound() {
           >
             4<span className="text-primary">0</span>4
           </span>
-          <span className="px-3 py-1 rounded-md border border-error/30 bg-error-container/70 text-on-error-container font-mono text-[11px] font-bold uppercase tracking-wider">
-            Document introuvable
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-error/25 bg-error-container/60 text-on-error-container font-sans text-xs font-semibold tracking-normal">
+            <span className="w-1.5 h-1.5 rounded-full bg-error shrink-0" />
+            <span>Document introuvable</span>
           </span>
         </div>
 
