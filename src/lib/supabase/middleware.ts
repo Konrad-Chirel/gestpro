@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PUBLIC_PATHS = ['/', '/login', '/register', '/signup', '/auth/callback', '/api/keepalive'];
+const PUBLIC_API_PATHS = ['/api/keepalive'];
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -9,11 +9,14 @@ export async function updateSession(request: NextRequest) {
   });
 
   const pathname = request.nextUrl.pathname;
-  const isPublicPath = PUBLIC_PATHS.some(
-    (p) => pathname === p || (p !== '/' && pathname.startsWith(p + '/'))
-  );
   const isApiRoute = pathname.startsWith('/api/');
-  const isProtectedRoute = !isPublicPath;
+  const isPublicApi = PUBLIC_API_PATHS.some(
+    (p) => pathname === p || pathname.startsWith(p + '/')
+  );
+  // Protect only real private surfaces (/dashboard/* and private /api/*)
+  // so public pages (/confidentialite, /cgu, SEO assets) and unknown URLs (404) work properly.
+  const isDashboardRoute = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+  const isProtectedRoute = isDashboardRoute || (isApiRoute && !isPublicApi);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey =
