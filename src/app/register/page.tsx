@@ -19,6 +19,7 @@ export default function RegisterPage() {
   const [entreprise, setEntreprise] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,6 +35,10 @@ export default function RegisterPage() {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim().length > 0) {
+      showToast('Requête bloquée par la protection anti-spam.', 'error');
+      return;
+    }
     if (!agreeTerms) {
       showToast(lang === 'en' ? 'Please accept the terms of service.' : 'Veuillez accepter les conditions d’utilisation.', 'error');
       return;
@@ -226,6 +231,16 @@ export default function RegisterPage() {
             </div>
 
             <form className="flex flex-col gap-5" onSubmit={handleRegister}>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
                 <div className="flex flex-col gap-2">
                   <label className={labelCls} htmlFor="nom">

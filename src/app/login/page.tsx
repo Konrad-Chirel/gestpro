@@ -25,6 +25,7 @@ function LoginPageContent() {
   const [lang, setLang] = useState<'fr' | 'en'>('fr');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -62,6 +63,10 @@ function LoginPageContent() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim().length > 0) {
+      showToast('Requête bloquée par la protection anti-spam.', 'error');
+      return;
+    }
     if (!email || !password) {
       showToast(lang === 'en' ? 'Please fill in all fields' : 'Veuillez remplir tous les champs', 'error');
       return;
@@ -213,6 +218,16 @@ function LoginPageContent() {
             </div>
 
             <form className="flex flex-col gap-5" onSubmit={handleLogin}>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
               <div className="flex flex-col gap-2">
                 <label className={labelCls} htmlFor="email">
                   {t('Adresse email')}

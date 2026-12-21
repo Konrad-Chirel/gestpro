@@ -273,6 +273,26 @@ function generateInvoicePdf(facture: any, companySettings: any, currencySymbol: 
 
 export async function POST(request: NextRequest) {
   try {
+    // 0. Strict CSRF Origin check on mutation endpoint
+    const origin = request.headers.get('origin');
+    const host = request.headers.get('host');
+    if (origin && host) {
+      try {
+        const originHost = new URL(origin).host;
+        if (originHost !== host) {
+          return NextResponse.json(
+            { error: 'Origine de requête non autorisée.' },
+            { status: 403, headers: { 'Cache-Control': 'no-store' } }
+          );
+        }
+      } catch {
+        return NextResponse.json(
+          { error: 'Origine invalide.' },
+          { status: 403, headers: { 'Cache-Control': 'no-store' } }
+        );
+      }
+    }
+
     // 1. Enforce server-side Supabase authentication
     const supabase = await createClient();
     const {
